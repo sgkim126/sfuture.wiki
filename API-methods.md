@@ -2,7 +2,7 @@
 ### Arguments
 | type     | description                    | optional |
 |----------|--------------------------------|----------|
-| Function | This callback is executed when the future completed(both on succeeded and fialed) | required |
+| [[Function|API-callback#futurecallback]] | This callback is executed when the future completed(both on succeeded and fialed) | required |
 
 ### Result
 Return itself.
@@ -65,7 +65,7 @@ failedFuture.onComplete(function (err, result) => {
 ### Arguments
 | type     | description                    | optional |
 |----------|--------------------------------|----------|
-| Function | This callback is executed when the future succeeded | required |
+| [[Function|API-callback#futuresuccesscallback]] | This callback is executed when the future succeeded | required |
 
 ### Result
 Return itself.
@@ -116,7 +116,7 @@ failedFuture.onSuccess(function (result) {
 ### Arguments
 | type     | description                    | optional |
 |----------|--------------------------------|----------|
-| Function | This callback is executed when the future failed | required |
+| [[Function|API-callback#futurefailurecallback]] | This callback is executed when the future failed | required |
 
 ### Result
 Return itself.
