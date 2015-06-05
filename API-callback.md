@@ -1,0 +1,51 @@
+## FutureFunction
+```TypeScript
+interface FutureFunction<F, R> {
+  (): F;
+}
+```
+### Arguments
+* None
+
+### Result
+* Successful result
+
+
+## FutureCallback
+```TypeScript
+interface FutureCallback<F, R> {
+  (err?: R, result?: F): void;
+}
+```
+### Arguments
+* Failed reason
+* Successful result
+
+### Result
+* Void
+
+
+## FutureSuccessCallback
+```TypeScript
+interface FutureSuccessCallback<F, R> {
+  (result: F): void;
+}
+```
+### Arguments
+* Successful result
+
+### Result
+* Void
+
+
+## FutureFailureCallback
+```TypeScript
+interface FutureFailureCallback<R> {
+  (err: R): void;
+}
+```
+### Arguments
+* Failed reason
+
+### Result
+* Void
