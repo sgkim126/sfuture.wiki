@@ -44,7 +44,7 @@ var f = Future.failed(new Error('some error'));
 ### Arguments
 | type     | description                    | optional |
 |----------|--------------------------------|----------|
-| Function | The result of this function will be value of the Future<br> If it throws error, the result will be failed future | required |
+| [[Function|API-callback#futurefunction]] | The result of this function will be value of the Future<br> If it throws error, the result will be failed future | required |
 
 ### Result
 Future
