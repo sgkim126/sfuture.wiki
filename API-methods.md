@@ -111,3 +111,58 @@ failedFuture.onSuccess(function (result) {
   assert(false, 'cannot reach here');
 });
 ```
+
+## onFailure
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| Function | This callback is executed when the future failed | required |
+
+### Result
+Return itself.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let successfulFuture = Future.successful(100);
+let failedFuture = Future.failed<number>(new Error('error message'));
+
+successfulFuture.onFailure((err: Error) => {
+  assert(false, 'cannot reach here');
+}).onFailure((err: Error) => {
+  assert(false, 'cannot reach here');
+});
+
+failedFuture.onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'error message');
+}).onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'error message');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+var successfulFuture = Future.successful(100);
+var failedFuture = Future.failed(new Error('error message'));
+
+successfulFuture.onFailure(function (err) {
+  assert(false, 'cannot reach here');
+}).onFailure(function (err) {
+  assert(false, 'cannot reach here');
+});
+
+failedFuture.onFailure(function (err) {
+  assert(err);
+  assert.equal(err.message, 'error message');
+}).onFailure(fuction (err) {
+  assert(err);
+  assert.equal(err.message, 'error message');
+});
+```
