@@ -1,5 +1,5 @@
-# Create
-## constructor
+# constructor
+## With mpromise
 ### Arguments
 | type     | description                        | optional |
 |----------|------------------------------------|----------|
@@ -22,6 +22,7 @@ var Future = require('sfuture');
 var f = new Future(p);
 ```
 
+# Static methods
 ## successful
 ### Arguments
 | type | description                        | optional |
