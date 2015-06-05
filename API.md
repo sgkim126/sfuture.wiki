@@ -3,3 +3,7 @@
 
 # Static
 [[API-static]]
+
+
+# Methods
+[[API-methods]]
