@@ -62,3 +62,16 @@ interface FutureMapCallback<T, U> {
 
 ### Result
 * Another successful result
+
+
+## FutureFlatMapCallback
+```TypeScript
+interface FutureFlatMapCallback<T, U, R> {
+  (result: T): Future<U, R>;
+}
+```
+### Arguments
+* Successful result
+
+### Result
+* Future
