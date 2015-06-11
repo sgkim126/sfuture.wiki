@@ -166,3 +166,55 @@ failedFuture.onFailure(function (err) {
   assert.equal(err.message, 'error message');
 });
 ```
+
+
+## map
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| [[Function|API-callback#futuremapcallback]] | This callback executed when the future suceeded. | required |
+
+### Result
+Return new Future with the return value. It will be failed future when the callback throws error.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let f = Future.successful(100);
+
+f.map((result: number) => {
+  assert.equal(result, 100);
+  return 101;
+}).map((result: number) => {
+  assert.equal(result, 101);
+  throw new Error('error in map');
+}).map((result: number) => {
+  assert(false, 'map is not executed on failed future');
+}).onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'error in map');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+var f = Future.successful(100);
+
+f.map(function (result) => {
+  assert.equal(result, 100);
+  return 101;
+}).map(function (result) {
+  assert.equal(result, 101);
+  throw new Error('error in map');
+}).map(function (result) {
+  assert(false, 'map is not executed on failed future');
+}).onFailure(function (err) {
+  assert(err);
+  assert.equal(err.message, 'error in map');
+});
+```
