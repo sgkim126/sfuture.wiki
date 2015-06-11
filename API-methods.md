@@ -367,3 +367,68 @@ f.filter(function (result) => {
   assert.equal(err.message, 'error in filter');
 });
 ```
+
+
+## recover
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| [[Function|API-callback#futurerecovercallback]] | This callback is executed when the future failed | required |
+
+### Result
+If the current future is failed, executing callback and return new future with the result of callback.
+If the current future is successful, execute nothing and return new future with the current result.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let f = Future.failed<number>('failed future');
+
+f.recover((result: number) => {
+  assert(err);
+  assert.equal(err.message, 'failed future');
+
+  throw new Error('error in recover');
+}).recover((result: number) => {
+  assert(err);
+  assert.equal(err.message, 'error in recover');
+
+  return 100;
+}).recover((result: number) => {
+  assert(false, 'recover is not executed on failed future');
+  return 101;
+}).onSuccess((result: number) => {
+  assert.equal(result, 100);
+}).onFailure((err: Error) => {
+  assert(false, 'recover returns successful future');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+let f = Future.failed('failed future');
+
+f.recover(function (result) {
+  assert(err);
+  assert.equal(err.message, 'failed future');
+
+  throw new Error('error in recover');
+}).recover(function (result) {
+  assert(err);
+  assert.equal(err.message, 'error in recover');
+
+  return 100;
+}).recover(function (result) {
+  assert(false, 'recover is not executed on failed future');
+  return 101;
+}).onSuccess((result) {
+  assert.equal(result, 100);
+}).onFailure((err: Error) {
+  assert(false, 'recover returns successful future');
+});
+```
