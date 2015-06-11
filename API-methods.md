@@ -290,3 +290,80 @@ f.flatMap(function (result) => {
   assert.equal(err.message, 'flatMap can return failed future');
 });
 ```
+
+
+## filter
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| [[Function|API-callback#futurefiltercallback]] | This callback is executed when the future succeeded | required |
+
+### Result
+Return successful future with current result if callback returns true.
+Otherwise it returns failed future.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let f = Future.successful(100);
+
+f.filter((result: number) => {
+  assert.equal(result, 100);
+  return true;
+}).filter((result: number) => {
+  assert.equal(result, 100);
+  return false ;
+}).onSuccess((result: number) => {
+  assert(false, 'filter returns failed future when callback returns false');
+}).filter((result: number) => {
+  assert(false, 'filter is not executed on failed future');
+  return false;
+}).onFailure((err: Error) => {
+  assert(err);
+});
+
+f.filter((result: number) => {
+  throw new Error('error in filter');
+}).filter((result: number) => {
+  assert(false, 'filter is not executed on failed future');
+  return false;
+}).onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'error in filter');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+var f = Future.successful(100);
+
+f.filter(function (result) => {
+  assert.equal(result, 100);
+  return true;
+}).filter(function (result) => {
+  assert.equal(result, 100);
+  return false ;
+}).filter(function (result) => {
+  assert(false, 'filter is not executed on failed future');
+  return false;
+}).onFailure(function (err) => {
+  assert(err);
+});
+
+f.filter(function (result) => {
+  throw new Error('error in filter');
+}).onSuccess((result: number) => {
+  assert(false, 'filter returns failed future when callback throws error');
+}).filter(function (result) => {
+  assert(false, 'filter is not executed on failed future');
+  return false;
+}).onFailure(function (err) => {
+  assert(err);
+  assert.equal(err.message, 'error in filter');
+});
+```
