@@ -88,3 +88,16 @@ interface FutureFilterCallback<T> {
 
 ### Result
 * Boolean
+
+
+## FutureRecoverCallback
+```TypeScript
+interface FutureRecoverCallback<T> {
+  (result: T): boolean;
+}
+```
+### Arguments
+* Successful result
+
+### Result
+* Boolean
