@@ -218,3 +218,75 @@ f.map(function (result) => {
   assert.equal(err.message, 'error in map');
 });
 ```
+
+
+## flatMap
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| [[Function|API-callback#futureflatmapcallback]] | This callback is executed when the future succeeded | required |
+
+### Result
+Return new Future that calback returns.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let f = Future.successful(100);
+
+f.flatMap((result: number) => {
+  assert.equal(result, 100);
+  return Future.successful(101);
+}).flatMap((result: number) => {
+  assert.equal(result, 101);
+  throw new Error('error in flatMap');
+}).flatMap((result: number) => {
+  assert(false, 'flatMap is not executed on failed future');
+}).onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'error in flatMap');
+});
+
+f.flatMap((result: number) => {
+  assert.equal(result, 100);
+  return Future.failed('flatMap can return failed future);
+}).flatMap((result: number) => {
+  assert(false, 'flatMap is not executed on failed future');
+}).onFailure((err: Error) => {
+  assert(err);
+  assert.equal(err.message, 'flatMap can return failed future');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+var f = Future.successful(100);
+
+f.flatMap(function (result) => {
+  assert.equal(result, 100);
+  return Future.successful(101);
+}).flatMap(function (result) => {
+  assert.equal(result, 101);
+  throw new Error('error in flatMap');
+}).flatMap(function (result: number) => {
+  assert(false, 'flatMap is not executed on failed future');
+}).onFailure((err) => {
+  assert(err);
+  assert.equal(err.message, 'error in flatMap');
+});
+
+f.flatMap(function (result) => {
+  assert.equal(result, 100);
+  return Future.failed('flatMap can return failed future);
+}).flatMap(function (result) => {
+  assert(false, 'flatMap is not executed on failed future');
+}).onFailure((err) => {
+  assert(err);
+  assert.equal(err.message, 'flatMap can return failed future');
+});
+```
