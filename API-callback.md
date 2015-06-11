@@ -75,3 +75,16 @@ interface FutureFlatMapCallback<T, U, R> {
 
 ### Result
 * Future
+
+
+## FutureFilterCallback
+```TypeScript
+interface FutureFilterCallback<T> {
+  (result: T): boolean;
+}
+```
+### Arguments
+* Successful result
+
+### Result
+* Boolean
