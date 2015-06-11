@@ -49,3 +49,16 @@ interface FutureFailureCallback<R> {
 
 ### Result
 * Void
+
+
+## FutureMapCallback
+```TypeScript
+interface FutureMapCallback<T, U> {
+  (result: T): U;
+}
+```
+### Arguments
+* Successful result
+
+### Result
+* Another successful result
