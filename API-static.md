@@ -40,6 +40,31 @@ var Future = require('sfuture');
 var f = Future.failed(new Error('some error'));
 ```
 
+## fromTry
+### Arguments
+| type  | description                     | optional |
+|-------|---------------------------------|----------|
+| Error | The reason of failed future     | optional |
+| T     | The result of successful future | optional |
+
+### Result
+* Failed future if the first argument is specified
+* Successful future if the first argument is undefined or null
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+let f1 = Future.fromTry<number>(null, 100);
+let f2 = Future.fromTry<number>(new Error('failed because error is specified'));
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var f1 = Future.fromTry(null, 100);
+var f2 = Future.fromTry(new Error('failed because error is specified'));
+```
+
 ## apply
 ### Arguments
 | type     | description                    | optional |
