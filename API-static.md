@@ -134,3 +134,34 @@ var fs1 = Future.sequence([ f1, f2, f3 ]); // [ 1, 2, 3 ]
 
 var fs2 = Future.sequence([ f1, f2, f3, f4 ]); // Error('f4')
 ```
+
+## firstCompletedOf
+### Arguments
+| type             | description                    | optional |
+|------------------|--------------------------------|----------|
+| Array of Futures |                                | required |
+
+### Result
+Return the first completed future.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+let f3 = Future.successful(3);
+
+let fs1 = Future.firstCompletedOf([ f1, f2, f3 ]);
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+var f3 = Future.successful(3);
+
+var fs1 = Future.firstCompletedOf([ f1, f2, f3 ]);
+```
