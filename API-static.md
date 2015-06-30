@@ -40,7 +40,7 @@ var Future = require('sfuture');
 var f = Future.failed(new Error('some error'));
 ```
 
-## create
+## apply
 ### Arguments
 | type     | description                    | optional |
 |----------|--------------------------------|----------|
@@ -53,22 +53,22 @@ Future
 #### TypeScript
 ```TypeScript
 import Future = require('sfuture');
-let successfulFuture = Future.create((): number => {
+let successfulFuture = Future.apply((): number => {
   return 100;
 });
 
-let failedFuture = Future.create((): number => {
+let failedFuture = Future.apply((): number => {
   throw new Error('failed')
 });
 ```
 #### JavaScript
 ```JavaScript
 var Future = require('sfuture');
-var successfulFuture = Future.create(function () {
+var successfulFuture = Future.apply(function () {
   return 100;
 });
 
-var failedFuture = Future.create(function () {
+var failedFuture = Future.apply(function () {
   throw new Error('failed')
 });
 ```
