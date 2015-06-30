@@ -369,6 +369,10 @@ f.filter(function (result) => {
 ```
 
 
+## withFilter
+* same with [[filter method|API-methods#filter]].
+
+
 ## recover
 ### Arguments
 | type     | description                    | optional |
