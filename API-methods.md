@@ -615,6 +615,44 @@ var f = f1.zip(f2); // Future.successful([ 1, 2 ])
 ```
 
 
+## fallbackTo
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| Future |  | required |
+
+### Results
+A future that holds the same value with the current future, if the current future is successful.
+A future that holds the same value with the argument, if the current future is failed.
+
+
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+let f3 = Future.failed(new Error('err'));
+
+let f4 = f1.fallbackTo(f2); // Future.successful(1)
+let f5 = f3.fallbackTo(f2); // Future.successful(2)
+```
+
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+var f3 = Future.failed(new Error('err'));
+
+var f4 = f1.fallbackTo(f2); // Future.successful(1)
+var f5 = f3.fallbackTo(f2); // Future.successful(2)
+```
+
+
 ## andThen
 ### Arguments
 | type     | description                    | optional |
