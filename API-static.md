@@ -246,3 +246,39 @@ let f4 = Future.fold([ f1, f2, f3 ], 0, function (a, b) {
   return a + b;
 }); // 6
 ```
+
+## reduce
+### Arguments
+| type             | description | optional |
+|------------------|-------------|----------|
+| Array of Futures |             | required |
+| Function         |             | required |
+
+### Result
+Future that holds the reduced value.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+let f3 = Future.successful(3);
+
+let f4 = Future.reduce([ f1, f2, f3 ], (a, b) => {
+  return a + b;
+}); // 6
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+var f3 = Future.successful(3);
+
+let f4 = Future.reduce([ f1, f2, f3 ], function (a, b) {
+  return a + b;
+}); // 6
+```
