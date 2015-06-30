@@ -165,3 +165,47 @@ var f3 = Future.successful(3);
 
 var fs1 = Future.firstCompletedOf([ f1, f2, f3 ]);
 ```
+
+## find
+### Arguments
+| type             | description                                                                  | optional |
+|------------------|------------------------------------------------------------------------------|----------|
+| Array of Futures |                                                                              | required |
+| Function         | Take one argument that has the same type with future,<br> and return boolean | required |
+
+### Result
+Return the future that holds null if the array is empty.
+Return the future that holds null if all futures returns false with the function.
+Return the future that holds the value that function returns true.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+let f3 = Future.successful(3);
+
+let f4 = Future.find([ f1, f2, f3 ], (n) => {
+  return n === 2;
+}); // f2
+let f5 = Future.find([ f1, f2, f3 ], (n) => {
+  return n === 4;
+}); // null
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+var f3 = Future.successful(3);
+
+var f4 = Future.find([ f1, f2, f3 ], function (n) {
+  return n === 2;
+}); // f2
+var f5 = Future.find([ f1, f2, f3 ], function (n) {
+  return n === 4;
+}); // null
+```
