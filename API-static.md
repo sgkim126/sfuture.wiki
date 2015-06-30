@@ -282,3 +282,39 @@ let f4 = Future.reduce([ f1, f2, f3 ], function (a, b) {
   return a + b;
 }); // 6
 ```
+
+## traverse
+### Arguments
+| type             | description | optional |
+|------------------|-------------|----------|
+| Array of Futures |             | required |
+| Function         |             | required |
+
+### Result
+Future that holds array of return value.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+let f3 = Future.successful(3);
+
+let f4 = Future.traverse([ f1, f2, f3 ], (a) => {
+  return Future.successful(a * 2);
+}); // Future.successful([ 2, 4, 6 ])
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+var f3 = Future.successful(3);
+
+let f4 = Future.traverse([ f1, f2, f3 ], function (a) {
+  return Future.successful(a * 2);
+}); // Future.successful([ 2, 4, 6 ])
+```
