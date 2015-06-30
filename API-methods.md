@@ -584,6 +584,37 @@ f.recoverWith(function (result) {
 ```
 
 
+## zip
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| Future |  | required |
+
+### Results
+The future that holds an array.
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f1 = Future.successful(1);
+let f2 = Future.successful(2);
+
+let f = f1.zip(f2); // Future.successful([ 1, 2 ])
+```
+
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f1 = Future.successful(1);
+var f2 = Future.successful(2);
+
+var f = f1.zip(f2); // Future.successful([ 1, 2 ])
+```
+
+
 ## andThen
 ### Arguments
 | type     | description                    | optional |
