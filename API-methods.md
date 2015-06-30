@@ -220,6 +220,50 @@ f.map(function (result) => {
 ```
 
 
+## foreach
+### Arguments
+| type     | description                    | optional |
+|----------|--------------------------------|----------|
+| [[Function|API-callback#futuresuccesscallback]] | This callback is executed when the future succeeded | required |
+
+### Result
+Return nothing
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+import assert = require('assert');
+
+let successfulFuture = Future.successful(100);
+let failedFuture = Future.failed<number>(new Error('error message'));
+
+successfulFuture.foreach((result: number) => {
+  assert.equal(result, 100);
+});
+
+failedFuture.foreach((result: number) => {
+  assert(false, 'cannot reach here');
+});
+```
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+var assert = require('assert');
+
+var successfulFuture = Future.successful(100);
+var failedFuture = Future.failed(new Error('error message'));
+
+successfulFuture.foreach(function (result) {
+  assert.equal(result, 100);
+});
+
+failedFuture.foreach(function (result) {
+  assert(false, 'cannot reach here');
+});
+```
+
+
 ## flatMap
 ### Arguments
 | type     | description                    | optional |
