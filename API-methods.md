@@ -264,6 +264,42 @@ failedFuture.foreach(function (result) {
 ```
 
 
+## transform
+### Arguments
+| type     | description                                         | optional |
+|----------|-----------------------------------------------------|----------|
+| Function | This callback is executed when the future succeeded | required |
+| Function | This callback is executed when the future failed    | required |
+
+### Result
+New future by applying the given callback
+
+### Example
+#### TypeScript
+```TypeScript
+import Future = require('sfuture');
+
+let f = Future.successful(100);
+f.transform((n) => {
+  return n * 2;
+}, (err) => {
+  return new Error(err.message + ' 2');
+});
+```
+
+#### JavaScript
+```JavaScript
+var Future = require('sfuture');
+
+var f = Future.successful(100);
+f.transform(function (n) {
+  return n * 2;
+}, function (err) {
+  return new Error(err.message + ' 2');
+});
+```
+
+
 ## flatMap
 ### Arguments
 | type     | description                    | optional |
