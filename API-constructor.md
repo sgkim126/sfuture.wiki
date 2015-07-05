@@ -1,7 +1,7 @@
 ### Arguments
-| type     | description                        | optional |
-|----------|------------------------------------|----------|
-| mpromise | Promise that the future depends on | required |
+| type        | description                        | optional |
+|-------------|------------------------------------|----------|
+| es6 promise | Promise that the future depends on | required |
 
 ### Result
 Future
@@ -10,7 +10,7 @@ Future
 #### TypeScript
 ```TypeScript
 import Future = require('sfuture');
-/* p: Promise<number, Error> */
+/* p: Promise<number> */
 let f = new Future<number>(p);
 ```
 #### JavaScript
